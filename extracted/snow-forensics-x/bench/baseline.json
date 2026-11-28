@@ -1,0 +1,90 @@
+{
+ "note": "Regression baseline: confusion counts from a real run. Update only deliberately.",
+ "generated_utc": "2026-11-26T10:35:53+00:00",
+ "detectors": {
+  "ela": {
+   "tp": 9,
+   "fp": 10,
+   "tn": 2,
+   "fn": 3,
+   "version": "1.0.0"
+  },
+  "copy_move": {
+   "tp": 12,
+   "fp": 0,
+   "tn": 12,
+   "fn": 0,
+   "version": "1.0.0"
+  },
+  "splicing": {
+   "tp": 12,
+   "fp": 0,
+   "tn": 12,
+   "fn": 0,
+   "version": "1.0.0"
+  },
+  "resampling": {
+   "tp": 12,
+   "fp": 0,
+   "tn": 12,
+   "fn": 0,
+   "version": "1.0.0"
+  },
+  "double_jpeg": {
+   "tp": 12,
+   "fp": 0,
+   "tn": 12,
+   "fn": 0,
+   "version": "1.0.0"
+  },
+  "noise_residual": {
+   "tp": 12,
+   "fp": 0,
+   "tn": 12,
+   "fn": 0,
+   "version": "1.0.0"
+  },
+  "pixel_stats": {
+   "tp": 12,
+   "fp": 0,
+   "tn": 12,
+   "fn": 0,
+   "version": "1.0.0"
+  },
+  "cfa": {
+   "tp": 12,
+   "fp": 0,
+   "tn": 12,
+   "fn": 0,
+   "version": "1.0.0"
+  },
+  "steganography": {
+   "tp": 12,
+   "fp": 0,
+   "tn": 12,
+   "fn": 0,
+   "version": "1.0.0"
+  },
+  "file_structure": {
+   "tp": 12,
+   "fp": 0,
+   "tn": 12,
+   "fn": 0,
+   "version": "1.0.0"
+  },
+  "metadata": {
+   "tp": 12,
+   "fp": 0,
+   "tn": 12,
+   "fn": 0,
+   "version": "1.0.0"
+  },
+  "prnu": {
+   "tp": 12,
+   "fp": 0,
+   "tn": 12,
+   "fn": 0,
+   "version": "1.0.0"
+  }
+ }
+}

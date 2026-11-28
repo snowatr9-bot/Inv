@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: snow-image-forensics-x
+    runtime: python
+    plan: starter
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: python -m snowfx --data /var/data --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/status
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.11
+      - key: SNOWFX_BEHIND_TLS
+        value: "1"
+    disk:
+      name: snowfx-data
+      mountPath: /var/data
+      sizeGB: 10

@@ -1,0 +1,27 @@
+# Local-only deployment: published on 127.0.0.1, so only this device can reach it.
+# Usage (from the repo root):  docker compose -f docker/docker-compose.yml up --build -d   then open http://127.0.0.1:8000
+# STATUS: written and reviewed but NOT built or run (no Docker available in the development sandbox).
+services:
+  snowfx:
+    build: { context: .., dockerfile: docker/Dockerfile }
+    init: true
+    ports: ["127.0.0.1:8000:8000"]
+    volumes: ["snowfx-data:/data"]          # evidence, database, analyses, exports persist here
+    environment:
+      SNOWFX_MAX_PIXELS: "64000000"
+    read_only: true
+    tmpfs: ["/tmp:size=512m,mode=1777"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 4g
+    cpus: 2.0
+    pids_limit: 256
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/api/status', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+volumes:
+  snowfx-data:

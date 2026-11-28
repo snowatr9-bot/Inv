@@ -1,0 +1,11 @@
+# Runtime - pinned to the exact versions the test suite and benchmark were executed with.
+numpy==2.5.3
+scipy==1.18.1
+pydantic>=2.6,<3   # was missing from this file although snowfx.core.models imports it; pin exactly once installed
+opencv-python-headless==5.0.0.93
+pillow==12.3.0
+scikit-image==0.26.0
+starlette==1.7.0
+uvicorn==0.54.0
+python-multipart==0.0.32
+reportlab==5.0.1
